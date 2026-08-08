@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>അറബി പഠന കളികൾ - Class 8 | ألعاب تعلم العربية - الصف الثامن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8F0;--panel:#FFF;--coral:#E85A4F;--coral-dark:#C73E33;--teal:#1A9B8E;--teal-dark:#0F7A6F;--sun:#F4B942;--sun-dark:#D49A1A;--grass:#3DBB6B;--grass-dark:#2A9A52;--plum:#2C1E3A;--sky:#3A8FD6;--pink:#E87BA3;--violet:#6B5B95;--line:#E8D9C4;--shadow:0 5px 0 rgba(0,0,0,.07)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 10%,#FFE8C8 0%,transparent 42%),radial-gradient(circle at 90% 90%,#D4F0EA 0%,transparent 45%),var(--cream);font-family:'Manjari',sans-serif;color:var(--plum);min-height:100vh;padding-bottom:50px}
+.arabic{font-family:'Amiri','Traditional Arabic',serif!important;font-weight:700;direction:rtl;letter-spacing:.3px}
+.ml{font-family:'Manjari',sans-serif}
+header{text-align:center;padding:22px 12px 10px}header h1{font-size:clamp(20px,4.5vw,32px);margin:0 0 5px;color:var(--coral-dark);text-shadow:2px 2px 0 #fff,3px 3px 0 rgba(199,62,51,.18)}
+header .sub{font-size:clamp(12px,2.2vw,15px);color:var(--teal-dark);font-weight:700;line-height:1.45}
+.mascots{font-size:22px;margin-top:5px}
+nav.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:1140px;margin:8px auto 18px;padding:0 8px}
+nav.tabs button{font-family:'Manjari',sans-serif;font-weight:700;font-size:11.5px;border:none;border-radius:12px;padding:8px 10px;cursor:pointer;background:var(--panel);color:var(--plum);box-shadow:var(--shadow);border:2.5px solid var(--line);max-width:140px;line-height:1.2;transition:transform .12s}
+nav.tabs button:hover{transform:translateY(-2px)}nav.tabs button.active{background:var(--coral);color:#fff;border-color:var(--coral-dark)}
+main{max-width:1080px;margin:0 auto;padding:0 12px}
+.game-panel{display:none;background:var(--panel);border-radius:18px;border:2.5px solid var(--line);box-shadow:var(--shadow);padding:18px clamp(10px,2.2vw,24px) 24px;animation:pop .2s ease}
+.game-panel.active{display:block}@keyframes pop{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+.game-title{display:flex;align-items:flex-start;gap:7px;flex-wrap:wrap;font-size:clamp(14px,2.5vw,18px);font-weight:800;color:var(--teal-dark);margin-bottom:3px}
+.game-title .ar{font-family:'Amiri',serif;font-weight:700;direction:rtl}
+.game-instructions{font-size:13px;color:#5c4d6b;margin-bottom:12px;font-weight:600;line-height:1.45}
+.status-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.score-pill{background:var(--sun);color:#4a3200;font-weight:800;padding:5px 12px;border-radius:999px;border:2.5px solid var(--sun-dark);font-size:12.5px}
+.btn{font-family:'Manjari',sans-serif;font-weight:800;font-size:12.5px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;color:#fff;box-shadow:var(--shadow)}.btn.reset{background:var(--sky)}.btn.check{background:var(--teal)}.btn:active{transform:translateY(2px);box-shadow:none}
+.card-box{background:#FFFDF8;border:2.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.para-box{background:#F8F4EC;border:2px solid #E0D4C0;border-radius:11px;padding:11px 13px;font-size:15.5px;line-height:1.8;margin-bottom:12px;direction:rtl;text-align:right}
+.q-item{margin-bottom:12px}.q-text{font-size:15px;font-weight:700;margin-bottom:6px;direction:rtl;text-align:right}
+.q-choices{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+.choice-btn{font-family:'Amiri',serif;font-weight:700;font-size:14.5px;padding:8px 13px;border-radius:10px;border:2.5px solid var(--line);background:#fff;cursor:pointer;direction:rtl}
+.choice-btn:hover{border-color:var(--sky);background:#eaf4fc}.choice-btn.correct{background:#e6f7ed;border-color:var(--grass-dark);color:var(--grass-dark)}.choice-btn.wrong{background:#fdeceb;border-color:var(--coral-dark);animation:shake .3s}.choice-btn:disabled{cursor:default}
+.conj-table{width:100%;border-collapse:collapse;margin:8px 0;direction:rtl}
+.conj-table th,.conj-table td{border:2px solid var(--line);padding:7px 5px;text-align:center;font-family:'Amiri',serif;font-weight:700;font-size:14px}
+.conj-table th{background:#F0E8D8;color:var(--violet)}.conj-table input{width:90%;padding:4px;font-family:'Amiri',serif;font-weight:700;font-size:14px;text-align:center;border:2px dashed var(--coral);border-radius:6px;direction:rtl;background:#FFF9F5}
+.conj-table input.ok{border-color:var(--grass-dark);background:#e8f8ee}.conj-table input.bad{border-color:var(--coral-dark);background:#fdeceb}
+.word-bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.word-chip{font-family:'Amiri',serif;font-weight:700;font-size:13.5px;padding:6px 11px;border-radius:10px;border:2.5px solid var(--line);background:#fff;cursor:pointer;direction:rtl}
+.word-chip.selected{background:var(--teal);color:#fff;border-color:var(--teal-dark)}.word-chip.correct{background:#e6f7ed;border-color:var(--grass-dark);color:var(--grass-dark)}.word-chip.wrong{background:#fdeceb;border-color:var(--coral-dark)}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:rtl}
+.match-item{padding:9px;border-radius:10px;border:2.5px solid var(--line);background:#fffdf8;cursor:pointer;font-family:'Amiri',serif;font-weight:700;font-size:14px;text-align:center}
+.match-item.selected{border-color:var(--sky);background:#eaf5fd}.match-item.correct{border-color:var(--grass-dark);background:#e7f8ec}.match-item.wrong{border-color:var(--coral-dark);background:#fdeceb;animation:shake .3s}
+.form-grid{display:grid;gap:8px;max-width:440px;margin:0 auto}
+.form-row{display:flex;flex-direction:column;gap:2px;direction:rtl;text-align:right}
+.form-row label{font-weight:700;font-size:13px;color:var(--violet)}.form-row input,.form-row select{padding:7px 10px;border:2.5px solid var(--line);border-radius:8px;font-family:'Amiri',serif;font-weight:700;font-size:14px;direction:rtl;text-align:right}
+.form-row input.ok{border-color:var(--grass-dark);background:#e8f8ee}
+.img-placeholder{background:#F0EAE0;border:2px dashed #C8B8A0;border-radius:11px;padding:14px;text-align:center;margin:8px 0;font-size:38px}
+.img-placeholder p{font-size:12px;color:#6b5b7a;margin:4px 0 0;font-weight:600}
+textarea.story{width:100%;min-height:90px;padding:10px;border:2.5px solid var(--line);border-radius:10px;font-family:'Amiri',serif;font-weight:700;font-size:14.5px;direction:rtl;text-align:right;resize:vertical;background:#FFFDF8}
+.feedback{text-align:center;font-weight:800;font-size:14px;margin-top:10px;min-height:20px}.feedback.good{color:var(--grass-dark)}.feedback.bad{color:var(--coral-dark)}
+.win-banner{display:none;text-align:center;background:linear-gradient(135deg,#FFE9C7,#FFD1E3);border:2.5px solid var(--sun-dark);border-radius:12px;padding:11px;margin-top:10px;font-size:15.5px;font-weight:800;color:var(--coral-dark)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.arrange-bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.arr-chip{font-family:'Amiri',serif;font-weight:700;font-size:13px;padding:7px 10px;border-radius:9px;background:var(--pink);color:#5a1030;border:2px solid #c45a80;cursor:pointer;direction:rtl}
+.arr-chip.used{opacity:.3;pointer-events:none}
+.arr-slot{min-height:36px;border-bottom:3px solid var(--coral);background:#FFF5F0;border-radius:5px;padding:4px 6px;margin:3px 0;font-family:'Amiri',serif;font-weight:700;font-size:13.5px;direction:rtl;text-align:right}
+.arr-slot.filled{background:#e8f8ee;border-bottom-color:var(--grass-dark)}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="ml">🕌 അറബി പഠന കളികൾ • Class 8 🕌</h1>
+  <div class="sub ml">Summative Assessment Term-1 2025-26<br><span class="arabic" style="font-size:14px;">تقييم الدور الأول • الصف الثامن • اللغة العربية</span></div>
+  <div class="mascots">📚✈️🍽️📝🎓</div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-panel="p1" class="active">📖 أكمل<br><small>Fill</small><br><small class="ml">പൂരിപ്പിക്കൽ</small></button>
+  <button data-panel="p2">📜 تصريح<br><small>Statement</small><br><small class="ml">പ്രസ്താവന</small></button>
+  <button data-panel="p3">🔗 مطابقة<br><small>Match</small><br><small class="ml">പൊരുത്തം</small></button>
+  <button data-panel="p4">✍️ مثنى<br><small>Dual</small><br><small class="ml">ദ്വിവചനം</small></button>
+  <button data-panel="p5">🖼️ تعليق<br><small>Caption</small><br><small class="ml">ശീർഷകം</small></button>
+  <button data-panel="p6">👩 أمهات<br><small>Mothers</small><br><small class="ml">അമ്മമാർ</small></button>
+  <button data-panel="p7">💬 حوار<br><small>Dialogue</small><br><small class="ml">സംഭാഷണം</small></button>
+  <button data-panel="p8">📊 تصريف<br><small>Verb Table</small><br><small class="ml">ക്രിയാ പട്ടിക</small></button>
+  <button data-panel="p9">♀️ مؤنث<br><small>Feminine</small><br><small class="ml">സ്ത്രീലിംഗം</small></button>
+  <button data-panel="p10">📢 ملصق<br><small>Poster</small><br><small class="ml">പോസ്റ്റർ</small></button>
+  <button data-panel="p11">❓ أسئلة<br><small>Questions</small><br><small class="ml">ചോദ്യങ്ങൾ</small></button>
+  <button data-panel="p12">🍽️ طعام<br><small>Food</small><br><small class="ml">ഭക്ഷണം</small></button>
+  <button data-panel="p13">✏️ تصحيح<br><small>Correct</small><br><small class="ml">തിരുത്തൽ</small></button>
+  <button data-panel="p14">📔 مذكرة<br><small>Diary</small><br><small class="ml">ഡയറി</small></button>
+  <button data-panel="p15">📖 حكاية<br><small>Story</small><br><small class="ml">കഥ</small></button>
+  <button data-panel="p16">📺 تقرير<br><small>Report</small><br><small class="ml">റിപ്പോർട്ട്</small></button>
+</nav>
+<main>
+<!-- 1. FILL (Q1-4) -->
+<section class="game-panel active" id="p1">
+  <div class="game-title"><span>📖</span><span class="ar">أكمل بالمناسب من القوسين</span><span>• Fill the Blanks</span><span class="ml">• ശൂന്യം പൂരിപ്പിക്കുക</span></div>
+  <div class="game-instructions ml">ശരിയായ രൂപം തിരഞ്ഞെടുക്കുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Score: <span id="f-score">0</span> / 4</div><button class="btn reset" onclick="initFill()">🔄 Reset</button></div>
+  <div id="fill-area"></div>
+  <div class="feedback" id="f-fb"></div>
+  <div class="win-banner" id="f-win">🎉 أحسنت! • എല്ലാം ശരി!</div>
+</section>
+<!-- 2. STATEMENT (Q5) -->
+<section class="game-panel" id="p2">
+  <div class="game-title"><span>📜</span><span class="ar">اقرأ التصريح واختر</span><span>• Choose the Line</span><span class="ml">• വരി തിരഞ്ഞെടുക്കുക</span></div>
+  <div class="game-instructions ml">അർത്ഥവുമായി പൊരുത്തപ്പെടുന്ന വരി തിരഞ്ഞെടുക്കുക / ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Score: <span id="st-score">0</span> / 3</div><button class="btn reset" onclick="initStmt()">🔄 Reset</button></div>
+  <div class="card-box arabic" style="text-align:center;font-size:16px;margin-bottom:10px;">لا تَكُنْ شَبْعَانَ وَجَارُكَ جَوْعَانُ</div>
+  <div id="stmt-area"></div>
+  <div class="feedback" id="st-fb"></div>
+  <div class="win-banner" id="st-win">🎉 اختيار صحيح! • ശരിയായ തിരഞ്ഞെടുപ്പ്!</div>
+</section>
+<!-- 3. MATCH (Q6a) -->
+<section class="game-panel" id="p3">
+  <div class="game-title"><span>🔗</span><span class="ar">صل بالمناسب</span><span>• Matching</span><span class="ml">• ജോടി പൊരുത്തം</span></div>
+  <div class="game-instructions ml">മുഫ്റദും ജംഅും ജോടിയാക്കുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Pairs: <span id="mt-score">0</span> / 4</div><button class="btn reset" onclick="initMatch()">🔄 Reset</button></div>
+  <div class="match-grid"><div id="mt-left"></div><div id="mt-right"></div></div>
+  <div class="feedback" id="mt-fb"></div>
+  <div class="win-banner" id="mt-win">🎉 جميع الأزواج صحيحة! • എല്ലാ ജോടികളും ശരി!</div>
+</section>
+<!-- 4. DUAL (Q6b) -->
+<section class="game-panel" id="p4">
+  <div class="game-title"><span>✍️</span><span class="ar">اكتب كما في المثال</span><span>• Dual Sentences</span><span class="ml">• ദ്വിവചന വാക്യങ്ങൾ</span></div>
+  <div class="game-instructions ml">ഉദാഹരണം നോക്കി ദ്വിവചന വാക്യം ഉണ്ടാക്കുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Score: <span id="du-score">0</span> / 2</div><button class="btn reset" onclick="initDual()">🔄 Reset</button></div>
+  <div class="card-box arabic" style="font-size:14.5px;margin-bottom:10px;">المثال: بابان + البيت + جميل = بابا البيت جميلان</div>
+  <div class="form-grid">
+    <div class="form-row"><label class="arabic">أ) كتابان + الدارس + جديد =</label><input id="du1" placeholder="........"></div>
+    <div class="form-row"><label class="arabic">ب) منارتان + المسجد + طويلة =</label><input id="du2" placeholder="........"></div>
+  </div>
+  <button class="btn check" onclick="checkDual()" style="display:block;margin:10px auto;">✓ Check</button>
+  <div class="feedback" id="du-fb"></div>
+  <div class="win-banner" id="du-win">🎉 جمل صحيحة! • വാക്യങ്ങൾ ശരി!</div>
+</section>
+<!-- 5. CAPTION (Q7) -->
+<section class="game-panel" id="p5">
+  <div class="game-title"><span>🖼️</span><span class="ar">أعد تعليقًا للصورة</span><span>• Picture Caption</span><span class="ml">• ചിത്ര ശീർഷകം</span></div>
+  <div class="game-instructions ml">കൊച്ചി അന്താരാഷ്ട്ര വിമാനത്താവള ചിത്രത്തിന് ശീർഷകം എഴുതുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Done: <span id="cap-score">0</span> / 1</div><button class="btn reset" onclick="initCap()">🔄 Reset</button></div>
+  <div class="img-placeholder">✈️🏢<br><p class="ml">Cochin International Airport</p></div>
+  <textarea id="cap-text" class="story" style="min-height:60px;" placeholder="اكتب تعليقًا مناسبًا..."></textarea>
+  <button class="btn check" style="margin-top:6px;" onclick="checkCap()">✓ Check</button>
+  <div class="feedback" id="cap-fb"></div>
+  <div class="win-banner" id="cap-win">🎉 تعليق جميل! • മനോഹരമായ ശീർഷകം!</div>
+</section>
+<!-- 6. MOTHERS (Q8) -->
+<section class="game-panel" id="p6">
+  <div class="game-title"><span>👩</span><span class="ar">اكتب ثلاث جمل عن خدمات الأمهات</span><span>• Mothers' Services</span><span class="ml">• അമ്മമാരുടെ സേവനങ്ങൾ</span></div>
+  <div class="game-instructions ml">പോയിന്റുകൾ ഉപയോഗിച്ച് 3 വാക്യങ്ങൾ എഴുതുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Sentences: <span id="mo-score">0</span> / 3</div><button class="btn reset" onclick="initMom()">🔄 Reset</button></div>
+  <div class="card-box arabic" style="font-size:14px;line-height:1.7;">المثال: الأم تحب أطفالها<br>★ ترضع – تربي – تحب<br>★ تؤدب – ترشد<br>★ الطعام – حنون</div>
+  <textarea id="mo1" class="story" style="min-height:45px;margin-bottom:6px;" placeholder="أ) ..."></textarea>
+  <textarea id="mo2" class="story" style="min-height:45px;margin-bottom:6px;" placeholder="ب) ..."></textarea>
+  <textarea id="mo3" class="story" style="min-height:45px;" placeholder="ج) ..."></textarea>
+  <button class="btn check" style="margin-top:8px;" onclick="checkMom()">✓ Check</button>
+  <div class="feedback" id="mo-fb"></div>
+  <div class="win-banner" id="mo-win">🎉 جمل جميلة! • നല്ല വാക്യങ്ങൾ!</div>
+</section>
+<!-- 7. DIALOGUE (Q9b) -->
+<section class="game-panel" id="p7">
+  <div class="game-title"><span>💬</span><span class="ar">أكمل الحوار</span><span>• Complete Dialogue</span><span class="ml">• സംഭാഷണം പൂർത്തിയാക്കുക</span></div>
+  <div class="game-instructions ml">പ്രിൻസിപ്പാളും അധ്യാപികയും തമ്മിലുള്ള സംഭാഷണം പൂരിപ്പിക്കുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Filled: <span id="di-score">0</span> / 4</div><button class="btn reset" onclick="initDial()">🔄 Reset</button></div>
+  <div class="card-box arabic" style="font-size:14px;line-height:1.9;">
+    ناظر المدرسة : حياكم الله وبياكم<br>
+    مديرة المقاطعة : ........................<br>
+    ناظر المدرسة : كيف الحال يا سيدتي؟<br>
+    مديرة المقاطعة : ........................<br>
+    ناظر المدرسة : نرجو منكم الدعم لمدرستنا<br>
+    مديرة المقاطعة : ........................<br>
+    ناظر المدرسة : نحن نشرفنا بزيارتكم<br>
+    مديرة المقاطعة : ........................
+  </div>
+  <div class="form-grid">
+    <div class="form-row"><label class="arabic">رد ١</label><input id="di1" placeholder="........"></div>
+    <div class="form-row"><label class="arabic">رد ٢</label><input id="di2" placeholder="........"></div>
+    <div class="form-row"><label class="arabic">رد ٣</label><input id="di3" placeholder="........"></div>
+    <div class="form-row"><label class="arabic">رد ٤</label><input id="di4" placeholder="........"></div>
+  </div>
+  <button class="btn check" onclick="checkDial()" style="display:block;margin:10px auto;">✓ Check</button>
+  <div class="feedback" id="di-fb"></div>
+  <div class="win-banner" id="di-win">🎉 حوار مكتمل! • സംഭാഷണം പൂർത്തിയായി!</div>
+</section>
+<!-- 8. VERB TABLE (Q10) -->
+<section class="game-panel" id="p8">
+  <div class="game-title"><span>📊</span><span class="ar">أكمل الخانات بصيغ مناسبة</span><span>• Verb Conjugation</span><span class="ml">• ക്രിയാ രൂപ പട്ടിക</span></div>
+  <div class="game-instructions ml">ശരിയായ രൂപങ്ങൾ പൂരിപ്പിക്കുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Correct: <span id="vt-score">0</span> / 6</div><button class="btn reset" onclick="initVT()">🔄 Reset</button></div>
+  <table class="conj-table">
+    <thead><tr><th>نحن</th><th>هي</th><th>أنتَ</th><th>هو</th></tr></thead>
+    <tbody>
+      <tr><td class="arabic">عملنا</td><td class="arabic">عملتْ</td><td class="arabic">عملتَ</td><td class="arabic">عملَ</td></tr>
+      <tr><td class="arabic">ذهبنا</td><td><input id="vt1" data-ans="ذهبت" placeholder="..."></td><td class="arabic">ذهبتَ</td><td><input id="vt2" data-ans="ذهب" placeholder="..."></td></tr>
+      <tr><td><input id="vt3" data-ans="جلسنا" placeholder="..."></td><td class="arabic">جلستْ</td><td><input id="vt4" data-ans="جلست" placeholder="..."></td><td class="arabic">جلسَ</td></tr>
+      <tr><td><input id="vt5" data-ans="لاحظنا" placeholder="..."></td><td class="arabic">لاحظتْ</td><td><input id="vt6" data-ans="لاحظت" placeholder="..."></td><td class="arabic">لاحظَ</td></tr>
+    </tbody>
+  </table>
+  <button class="btn check" onclick="checkVT()" style="display:block;margin:8px auto;">✓ Check</button>
+  <div class="feedback" id="vt-fb"></div>
+  <div class="win-banner" id="vt-win">🎉 جدول صحيح! • പട്ടിക ശരി!</div>
+</section>
+<!-- 9. FEMININE (Q11a) -->
+<section class="game-panel" id="p9">
+  <div class="game-title"><span>♀️</span><span class="ar">أكمل بصيغة المؤنث</span><span>• Feminine Forms</span><span class="ml">• സ്ത്രീലിംഗ രൂപം</span></div>
+  <div class="game-instructions ml">സ്ത്രീലിംഗ രൂപം പൂരിപ്പിക്കുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Score: <span id="fe-score">0</span> / 3</div><button class="btn reset" onclick="initFem()">🔄 Reset</button></div>
+  <div class="form-grid">
+    <div class="form-row"><label class="arabic">أ) الولد يكتب بالقلم – البنت ........ بالقلم</label><input id="fe1" data-ans="تكتب" placeholder="تكتب"></div>
+    <div class="form-row"><label class="arabic">ب) الولدان يكتبان بالقلم – البنتان ........ بالقلم</label><input id="fe2" data-ans="تكتبان" placeholder="تكتبان"></div>
+    <div class="form-row"><label class="arabic">ج) الأولاد يكتبون بالقلم – البنات ........ بالقلم</label><input id="fe3" data-ans="يكتبن" placeholder="يكتبن"></div>
+  </div>
+  <button class="btn check" onclick="checkFem()" style="display:block;margin:10px auto;">✓ Check</button>
+  <div class="feedback" id="fe-fb"></div>
+  <div class="win-banner" id="fe-win">🎉 صيغ صحيحة! • രൂപങ്ങൾ ശരി!</div>
+</section>
+<!-- 10. POSTER (Q11b) -->
+<section class="game-panel" id="p10">
+  <div class="game-title"><span>📢</span><span class="ar">لاحظ الملصق وأجب</span><span>• Poster Questions</span><span class="ml">• പോസ്റ്റർ ചോദ്യങ്ങൾ</span></div>
+  <div class="game-instructions ml">സ്വാതന്ത്ര്യദിന പോസ്റ്റർ നോക്കി ഉത്തരം തിരഞ്ഞെടുക്കുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Score: <span id="po-score">0</span> / 3</div><button class="btn reset" onclick="initPoster()">🔄 Reset</button></div>
+  <div class="card-box" style="text-align:center;background:linear-gradient(180deg,#e8f5e9,#fff);">
+    <div class="arabic" style="font-size:16px;font-weight:700;">حفل يوم الاستقلال</div>
+    <div class="arabic" style="font-size:13.5px;margin:6px 0;">يوم الجمعة ١٥ أغسطس ٢٠٢٥ م<br>في الساعة العاشرة صباحًا<br>قاعة المدرسة<br>المدرسة الثانوية الحكومية – كولم<br>ضيف الشرف: معالي وزير التربية<br>الدعوة عامة</div>
+  </div>
+  <div id="poster-area"></div>
+  <div class="feedback" id="po-fb"></div>
+  <div class="win-banner" id="po-win">🎉 إجابات صحيحة! • ഉത്തരങ്ങൾ ശരി!</div>
+</section>
+<!-- 11. QUESTIONS (Q12) -->
+<section class="game-panel" id="p11">
+  <div class="game-title"><span>❓</span><span class="ar">أنشئ أسئلة من السيرة</span><span>• Create Questions</span><span class="ml">• ചോദ്യങ്ങൾ ഉണ്ടാക്കുക</span></div>
+  <div class="game-instructions ml">എപിജെ അബ്ദുൽ കലാമിന്റെ ജീവചരിത്രത്തിൽ നിന്ന് 3 ചോദ്യങ്ങൾ തിരഞ്ഞെടുക്കുക (من / متى / أين / بم).</div>
+  <div class="status-row"><div class="score-pill">⭐ Selected: <span id="qq-score">0</span> / 3</div><button class="btn reset" onclick="initQQ()">🔄 Reset</button></div>
+  <div class="para-box arabic" style="font-size:14px;">وُلِدَ أَيْ بِي جِي عَبْدُ الْكَلَامِ فِي ١٥ أَكْتُوبَرَ ١٩٣١ م فِي قَرْيَةِ رَامِيشْوَرَامْ. اشْتَهَرَ بِرَجُلِ الصَّارُوخِ الْهِنْدِيِّ. أَصْبَحَ عَبْدُ الْكَلَامِ الرَّئِيسَ لِلْهِنْدِ. مِنْ مُؤَلَّفَاتِهِ الْمَشْهُورَةِ: «أَجْنِحَةٌ مِنَ النَّارِ». تُوُفِّيَ سَنَةَ ٢٠١٥ م.</div>
+  <div class="word-bank" id="qq-bank"></div>
+  <button class="btn check" onclick="checkQQ()" style="display:block;margin:8px auto;">✓ Check</button>
+  <div class="feedback" id="qq-fb"></div>
+  <div class="win-banner" id="qq-win">🎉 أسئلة ممتازة! • ചോദ്യങ്ങൾ മികച്ചത്!</div>
+</section>
+<!-- 12. FOOD (Q13) -->
+<section class="game-panel" id="p12">
+  <div class="game-title"><span>🍽️</span><span class="ar">اختر التصريحات الصحيحة عن الطعام</span><span>• Correct Food Statements</span><span class="ml">• ഭക്ഷണത്തെക്കുറിച്ചുള്ള ശരിയായ പ്രസ്താവനകൾ</span></div>
+  <div class="game-instructions ml">ശരിയായ പ്രസ്താവനകൾ തിരഞ്ഞെടുക്കുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Correct: <span id="fd-score">0</span> / 2</div><button class="btn reset" onclick="initFood()">🔄 Reset</button></div>
+  <div class="word-bank" id="fd-bank"></div>
+  <button class="btn check" onclick="checkFood()" style="display:block;margin:8px auto;">✓ Check</button>
+  <div class="feedback" id="fd-fb"></div>
+  <div class="win-banner" id="fd-win">🎉 اختيارات صحيحة! • തിരഞ്ഞെടുപ്പുകൾ ശരി!</div>
+</section>
+<!-- 13. CORRECT (Q14) -->
+<section class="game-panel" id="p13">
+  <div class="game-title"><span>✏️</span><span class="ar">صحح الأفعال التي تحتها خط</span><span>• Correct the Verbs</span><span class="ml">• തെറ്റായ ക്രിയകൾ തിരുത്തുക</span></div>
+  <div class="game-instructions ml">തെറ്റായ ക്രിയകൾ തിരുത്തി ശരിയായ രൂപം തിരഞ്ഞെടുക്കുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Score: <span id="cr-score">0</span> / 4</div><button class="btn reset" onclick="initCorr()">🔄 Reset</button></div>
+  <div id="corr-area"></div>
+  <div class="feedback" id="cr-fb"></div>
+  <div class="win-banner" id="cr-win">🎉 تصحيح ممتاز! • തിരുത്തൽ മികച്ചത്!</div>
+</section>
+<!-- 14. DIARY (Q15) -->
+<section class="game-panel" id="p14">
+  <div class="game-title"><span>📔</span><span class="ar">أعد مذكرة يومية</span><span>• Daily Diary</span><span class="ml">• ദൈനംദിന കുറിപ്പ്</span></div>
+  <div class="game-instructions ml">ഫൗസാൻ അംബാസഡർ ആയതിനെക്കുറിച്ച് പോയിന്റുകൾ ഉപയോഗിച്ച് ഡയറി എഴുതുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Words: <span id="dy-score">0</span></div><button class="btn reset" onclick="initDiary()">🔄 Reset</button></div>
+  <div class="card-box arabic" style="font-size:13.5px;line-height:1.7;">صار فوزان سفير الهند لدى الإمارات العربية المتحدة. كتب فوزان مذكرة يومية.<br>★ يوم الفرح والسرور – لا أنسى – تحققت الأحلام – دعم الأم</div>
+  <textarea id="dy-text" class="story" placeholder="اكتب المذكرة اليومية..."></textarea>
+  <button class="btn check" style="margin-top:6px;" onclick="checkDiary()">✓ Check</button>
+  <div class="feedback" id="dy-fb"></div>
+  <div class="win-banner" id="dy-win">🎉 مذكرة جيدة! • നല്ല ഡയറി!</div>
+</section>
+<!-- 15. STORY (Q16a) -->
+<section class="game-panel" id="p15">
+  <div class="game-title"><span>📖</span><span class="ar">رتب التصريحات لتصير حكاية</span><span>• Arrange Story</span><span class="ml">• കഥ ക്രമീകരിക്കുക</span></div>
+  <div class="game-instructions ml">ജുഹയുടെ കഥ ശരിയായ ക്രമത്തിൽ ക്രമീകരിക്കുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Order: <span id="sy-score">0</span> / 8</div><button class="btn reset" onclick="initStory()">🔄 Reset</button></div>
+  <div id="sy-slots"></div>
+  <div class="arrange-bank" id="sy-bank"></div>
+  <div class="feedback" id="sy-fb"></div>
+  <div class="win-banner" id="sy-win">🎉 حكاية مرتبة! • കഥ ക്രമീകരിച്ചു!</div>
+</section>
+<!-- 16. REPORT (Q16b) -->
+<section class="game-panel" id="p16">
+  <div class="game-title"><span>📺</span><span class="ar">أعد مقدمة التقرير</span><span>• Report Introduction</span><span class="ml">• റിപ്പോർട്ട് ആമുഖം</span></div>
+  <div class="game-instructions ml">പോയിന്റുകൾ ഉപയോഗിച്ച് റിപ്പോർട്ട് ആമുഖം എഴുതുക.</div>
+  <div class="status-row"><div class="score-pill">⭐ Words: <span id="rp-score">0</span></div><button class="btn reset" onclick="initRep()">🔄 Reset</button></div>
+  <div class="card-box arabic" style="font-size:13.5px;line-height:1.7;">اسم القناة: النجم | المكان: كاشمير | الوقت: صباحًا | اسم المرشد: عدنان<br>صباح الخير، أهلا وسهلا ...</div>
+  <textarea id="rp-text" class="story" placeholder="اكتب مقدمة التقرير..."></textarea>
+  <button class="btn check" style="margin-top:6px;" onclick="checkRep()">✓ Check</button>
+  <div class="feedback" id="rp-fb"></div>
+  <div class="win-banner" id="rp-win">🎉 مقدمة جيدة! • നല്ല ആമുഖം!</div>
+</section>
+</main>
+<script>
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function norm(s){return (s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim().toLowerCase();}
+document.getElementById('tabs').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.game-panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.panel).classList.add('active');});
+
+/* 1. FILL */
+const FILL=[{q:"١) اجتهدت سلمى أن ........ في الحياة",opts:["تنفق","تنفوق","تتفوق"],ans:2},{q:"٢) نصح المدرس الدارس أن ........ الأم",opts:["يخدم","تخدم","أخدم"],ans:0},{q:"٣) شرب ........ الماء",opts:["الأم","الطفلة","الدارسة"],ans:1},{q:"٤) ........ الأم الطعام",opts:["يطبخ","تطبخ","طبخ"],ans:1}];
+let fScore=0;
+function initFill(){fScore=0;document.getElementById('f-score').textContent=0;document.getElementById('f-win').style.display='none';const area=document.getElementById('fill-area');area.innerHTML='';
+FILL.forEach(item=>{const div=document.createElement('div');div.className='q-item';div.innerHTML=`<div class="q-text arabic">${item.q}</div>`;const ch=document.createElement('div');ch.className='q-choices';
+item.opts.forEach((o,oi)=>{const b=document.createElement('button');b.className='choice-btn arabic';b.textContent=o;b.onclick=()=>{if(b.disabled)return;ch.querySelectorAll('button').forEach(x=>x.disabled=true);if(oi===item.ans){b.classList.add('correct');fScore++;document.getElementById('f-score').textContent=fScore;document.getElementById('f-fb').className='feedback good';document.getElementById('f-fb').textContent='👍';if(fScore===4)document.getElementById('f-win').style.display='block';}else{b.classList.add('wrong');ch.children[item.ans].classList.add('correct');document.getElementById('f-fb').className='feedback bad';document.getElementById('f-fb').textContent='😅';}};ch.appendChild(b);});div.appendChild(ch);area.appendChild(div);});}
+/* 2. STATEMENT */
+function initStmt(){document.getElementById('st-score').textContent=0;document.getElementById('st-win').style.display='none';const area=document.getElementById('stmt-area');area.innerHTML='';
+const lines=[{t:"لا خير في من يبيت الليل في شبع والجار قد بات بجوع قرح مضجعه",c:true},{t:"أطعم فقيرا فذاك الخير تكرمة",c:false},{t:"إطعام مسكين خير من كثير عمل",c:false}];
+lines.forEach(l=>{const b=document.createElement('button');b.className='choice-btn arabic';b.style.display='block';b.style.width='100%';b.style.marginBottom='6px';b.style.textAlign='right';b.textContent=l.t;
+b.onclick=()=>{area.querySelectorAll('button').forEach(x=>x.disabled=true);if(l.c){b.classList.add('correct');document.getElementById('st-score').textContent=1;document.getElementById('st-fb').className='feedback good';document.getElementById('st-fb').textContent='👍';}else{b.classList.add('wrong');document.getElementById('st-fb').className='feedback bad';document.getElementById('st-fb').textContent='😅';}};area.appendChild(b);});
+const q2=document.createElement('div');q2.className='q-item';q2.style.marginTop='14px';q2.innerHTML=`<div class="q-text arabic">عليك أن تفهم ثلاث قوات كي تنجح في الحياة: الرغبة، والهمة، والتشوق.</div>
+<div class="q-text arabic">أ) ما هي ثلاث قوات للنجاح؟</div>`;
+const opts2=[{t:"الرغبة والهمة والتشوق",c:true},{t:"المال والجاه والسلطة",c:false}];
+const ch2=document.createElement('div');ch2.className='q-choices';
+opts2.forEach(o=>{const b=document.createElement('button');b.className='choice-btn arabic';b.textContent=o.t;b.onclick=()=>{ch2.querySelectorAll('button').forEach(x=>x.disabled=true);if(o.c){b.classList.add('correct');let s=parseInt(document.getElementById('st-score').textContent)||0;s++;document.getElementById('st-score').textContent=s;document.getElementById('st-fb').className='feedback good';document.getElementById('st-fb').textContent='👍';if(s>=2)document.getElementById('st-win').style.display='block';}else{b.classList.add('wrong');}};ch2.appendChild(b);});
+q2.appendChild(ch2);area.appendChild(q2);}
+/* 3. MATCH */
+const MATCH=[{l:"ماء",r:"مياه"},{l:"وجه",r:"وجوه"},{l:"عادة",r:"عادات"},{l:"هدية",r:"هدايا"}];
+let mtSel=null,mtM=0;
+function initMatch(){mtSel=null;mtM=0;document.getElementById('mt-score').textContent=0;document.getElementById('mt-win').style.display='none';
+const L=document.getElementById('mt-left'),R=document.getElementById('mt-right');L.innerHTML='';R.innerHTML='';
+MATCH.forEach((p,i)=>{const el=document.createElement('div');el.className='match-item arabic';el.dataset.id=i;el.textContent=p.l;el.onclick=()=>selM(el,'l');L.appendChild(el);});
+shuffle(MATCH).forEach(p=>{const el=document.createElement('div');el.className='match-item arabic';el.dataset.id=MATCH.findIndex(x=>x.r===p.r);el.textContent=p.r;el.onclick=()=>selM(el,'r');R.appendChild(el);});}
+function selM(el,side){if(el.classList.contains('correct'))return;if(side==='l'){document.querySelectorAll('#mt-left .match-item').forEach(i=>i.classList.remove('selected'));el.classList.add('selected');mtSel={el,id:el.dataset.id};return;}
+if(!mtSel)return;if(mtSel.id===el.dataset.id){mtSel.el.classList.remove('selected');mtSel.el.classList.add('correct');el.classList.add('correct');mtM++;document.getElementById('mt-score').textContent=mtM;document.getElementById('mt-fb').className='feedback good';document.getElementById('mt-fb').textContent='👍';if(mtM===4)document.getElementById('mt-win').style.display='block';}else{el.classList.add('wrong');mtSel.el.classList.add('wrong');setTimeout(()=>{el.classList.remove('wrong');mtSel.el.classList.remove('wrong','selected');},400);}mtSel=null;}
+/* 4. DUAL */
+function initDual(){document.getElementById('du1').value='';document.getElementById('du2').value='';document.getElementById('du-score').textContent=0;document.getElementById('du-win').style.display='none';}
+function checkDual(){let s=0;const a1=norm(document.getElementById('du1').value),a2=norm(document.getElementById('du2').value);
+if(a1.includes('كتابا')||a1.includes('الدارس')||a1.includes('جديدان'))s++;if(a2.includes('منارتا')||a2.includes('المسجد')||a2.includes('طويلتان'))s++;
+document.getElementById('du-score').textContent=s;if(s>=2){document.getElementById('du-fb').className='feedback good';document.getElementById('du-fb').textContent='👍';document.getElementById('du-win').style.display='block';}else{document.getElementById('du-fb').className='feedback bad';document.getElementById('du-fb').textContent='راجع المثال';}}
+/* 5. CAPTION */
+function initCap(){document.getElementById('cap-text').value='';document.getElementById('cap-score').textContent=0;document.getElementById('cap-win').style.display='none';}
+function checkCap(){if(document.getElementById('cap-text').value.trim().length>8){document.getElementById('cap-score').textContent=1;document.getElementById('cap-fb').className='feedback good';document.getElementById('cap-fb').textContent='👍';document.getElementById('cap-win').style.display='block';}else{document.getElementById('cap-fb').className='feedback bad';document.getElementById('cap-fb').textContent='اكتب تعليقًا أطول';}}
+/* 6. MOTHERS */
+function initMom(){['mo1','mo2','mo3'].forEach(id=>document.getElementById(id).value='');document.getElementById('mo-score').textContent=0;document.getElementById('mo-win').style.display='none';}
+function checkMom(){let s=0;['mo1','mo2','mo3'].forEach(id=>{if(document.getElementById(id).value.trim().length>8)s++;});document.getElementById('mo-score').textContent=s;
+if(s>=3){document.getElementById('mo-fb').className='feedback good';document.getElementById('mo-fb').textContent='👍';document.getElementById('mo-win').style.display='block';}else{document.getElementById('mo-fb').className='feedback bad';document.getElementById('mo-fb').textContent='اكتب ثلاث جمل';}}
+/* 7. DIALOGUE */
+function initDial(){for(let i=1;i<=4;i++)document.getElementById('di'+i).value='';document.getElementById('di-score').textContent=0;document.getElementById('di-win').style.display='none';}
+function checkDial(){let s=0;for(let i=1;i<=4;i++){if(document.getElementById('di'+i).value.trim().length>3)s++;}document.getElementById('di-score').textContent=s;
+if(s>=3){document.getElementById('di-fb').className='feedback good';document.getElementById('di-fb').textContent='👍';document.getElementById('di-win').style.display='block';}else{document.getElementById('di-fb').className='feedback bad';document.getElementById('di-fb').textContent='أكمل المزيد من الردود';}}
+/* 8. VERB TABLE */
+function initVT(){for(let i=1;i<=6;i++){const el=document.getElementById('vt'+i);el.value='';el.className='';}document.getElementById('vt-score').textContent=0;document.getElementById('vt-win').style.display='none';}
+function checkVT(){let s=0;for(let i=1;i<=6;i++){const el=document.getElementById('vt'+i);const ans=norm(el.dataset.ans),val=norm(el.value);if(val&&(val.includes(ans.slice(0,3))||ans.includes(val.slice(0,3)))){el.classList.add('ok');s++;}else if(val)el.classList.add('bad');}
+document.getElementById('vt-score').textContent=s;if(s>=5){document.getElementById('vt-fb').className='feedback good';document.getElementById('vt-fb').textContent='👍';document.getElementById('vt-win').style.display='block';}else{document.getElementById('vt-fb').className='feedback bad';document.getElementById('vt-fb').textContent=`صححت ${s}/6`;}}
+/* 9. FEMININE */
+function initFem(){for(let i=1;i<=3;i++){const el=document.getElementById('fe'+i);el.value='';el.className='';}document.getElementById('fe-score').textContent=0;document.getElementById('fe-win').style.display='none';}
+function checkFem(){let s=0;for(let i=1;i<=3;i++){const el=document.getElementById('fe'+i);if(norm(el.value).includes(norm(el.dataset.ans).slice(0,4))){el.classList.add('ok');s++;}}
+document.getElementById('fe-score').textContent=s;if(s>=3){document.getElementById('fe-fb').className='feedback good';document.getElementById('fe-fb').textContent='👍';document.getElementById('fe-win').style.display='block';}else{document.getElementById('fe-fb').className='feedback bad';document.getElementById('fe-fb').textContent=`صححت ${s}/3`;}}
+/* 10. POSTER */
+const POS=[{q:"أين يجري حفل يوم الاستقلال؟",opts:["قاعة المدرسة – كولم","مطار كوشين","قصر الغني"],ans:0},{q:"من هو ضيف الشرف؟",opts:["معالي وزير التربية","ناظر المدرسة","فوزان"],ans:0},{q:"متى يجري الحفل؟",opts:["١٥ أغسطس ٢٠٢٥ م","١٠ أكتوبر","يوم الأحد"],ans:0}];
+let poS=0;
+function initPoster(){poS=0;document.getElementById('po-score').textContent=0;document.getElementById('po-win').style.display='none';const area=document.getElementById('poster-area');area.innerHTML='';
+POS.forEach(item=>{const div=document.createElement('div');div.className='q-item';div.innerHTML=`<div class="q-text arabic">${item.q}</div>`;const ch=document.createElement('div');ch.className='q-choices';
+item.opts.forEach((o,oi)=>{const b=document.createElement('button');b.className='choice-btn arabic';b.textContent=o;b.onclick=()=>{if(b.disabled)return;ch.querySelectorAll('button').forEach(x=>x.disabled=true);if(oi===item.ans){b.classList.add('correct');poS++;document.getElementById('po-score').textContent=poS;document.getElementById('po-fb').className='feedback good';document.getElementById('po-fb').textContent='👍';if(poS===3)document.getElementById('po-win').style.display='block';}else{b.classList.add('wrong');ch.children[item.ans].classList.add('correct');}};ch.appendChild(b);});div.appendChild(ch);area.appendChild(div);});}
+/* 11. QUESTIONS */
+const QQ=[{t:"متى ولد عبد الكلام؟",g:true},{t:"أين ولد؟",g:true},{t:"بماذا اشتهر؟",g:true},{t:"من هو؟",g:true},{t:"كم عمره الآن؟",g:false},{t:"أين يسكن الآن؟",g:false}];
+let qqS=new Set();
+function initQQ(){qqS.clear();document.getElementById('qq-score').textContent=0;document.getElementById('qq-win').style.display='none';const bank=document.getElementById('qq-bank');bank.innerHTML='';
+shuffle(QQ).forEach((q,i)=>{const c=document.createElement('div');c.className='word-chip arabic';c.textContent=q.t;c.dataset.g=q.g;c.onclick=()=>{if(c.classList.contains('selected')){c.classList.remove('selected');qqS.delete(i);}else{if(qqS.size>=3)return;c.classList.add('selected');qqS.add(i);}document.getElementById('qq-score').textContent=qqS.size;};bank.appendChild(c);});}
+function checkQQ(){let g=0;document.querySelectorAll('#qq-bank .word-chip').forEach(c=>{if(c.classList.contains('selected')){if(c.dataset.g==='true'){c.classList.add('correct');g++;}else c.classList.add('wrong');}});document.getElementById('qq-score').textContent=g;
+if(g>=3){document.getElementById('qq-fb').className='feedback good';document.getElementById('qq-fb').textContent='👍';document.getElementById('qq-win').style.display='block';}else{document.getElementById('qq-fb').className='feedback bad';document.getElementById('qq-fb').textContent='اختر أسئلة من النص';}}
+/* 12. FOOD */
+const FOOD=[{t:"الطعام حق للجميع",g:true},{t:"إسراف الطعام واجب",g:false},{t:"الطعام أساس الصحة",g:true},{t:"كثرة الطعام تهلك الصحة",g:false}];
+let fdS=new Set();
+function initFood(){fdS.clear();document.getElementById('fd-score').textContent=0;document.getElementById('fd-win').style.display='none';const bank=document.getElementById('fd-bank');bank.innerHTML='';
+FOOD.forEach((q,i)=>{const c=document.createElement('div');c.className='word-chip arabic';c.textContent=q.t;c.dataset.g=q.g;c.onclick=()=>{if(c.classList.contains('selected')){c.classList.remove('selected');fdS.delete(i);}else{c.classList.add('selected');fdS.add(i);}document.getElementById('fd-score').textContent=fdS.size;};bank.appendChild(c);});}
+function checkFood(){let g=0;document.querySelectorAll('#fd-bank .word-chip').forEach(c=>{if(c.classList.contains('selected')){if(c.dataset.g==='true'){c.classList.add('correct');g++;}else c.classList.add('wrong');}});document.getElementById('fd-score').textContent=g;
+if(g>=2){document.getElementById('fd-fb').className='feedback good';document.getElementById('fd-fb').textContent='👍';document.getElementById('fd-win').style.display='block';}else{document.getElementById('fd-fb').className='feedback bad';document.getElementById('fd-fb').textContent='اختر التصريحات الصحيحة';}}
+/* 13. CORRECT */
+const CORR=[{q:"أ) قال المدون: أنا يقف أمام مطار دلهي",opts:["أقف","يقف","نقف"],ans:0},{q:"ب) قالت الأم: لا تخزن يا بني، أنت يفوز في الحياة",opts:["تفوز","يفوز","نفوز"],ans:0},{q:"ج) قال رئيس البلدية: نحن يحتاج إلى لوازم الحياة",opts:["نحتاج","يحتاج","تحتاج"],ans:0},{q:"د) قال فوزان: يا أبي أنت يفعل بجد واجتهاد",opts:["تفعل","يفعل","نفعل"],ans:0}];
+let crS=0;
+function initCorr(){crS=0;document.getElementById('cr-score').textContent=0;document.getElementById('cr-win').style.display='none';const area=document.getElementById('corr-area');area.innerHTML='';
+CORR.forEach(item=>{const div=document.createElement('div');div.className='q-item';div.innerHTML=`<div class="q-text arabic">${item.q}</div>`;const ch=document.createElement('div');ch.className='q-choices';
+item.opts.forEach((o,oi)=>{const b=document.createElement('button');b.className='choice-btn arabic';b.textContent=o;b.onclick=()=>{if(b.disabled)return;ch.querySelectorAll('button').forEach(x=>x.disabled=true);if(oi===item.ans){b.classList.add('correct');crS++;document.getElementById('cr-score').textContent=crS;document.getElementById('cr-fb').className='feedback good';document.getElementById('cr-fb').textContent='👍';if(crS===4)document.getElementById('cr-win').style.display='block';}else{b.classList.add('wrong');ch.children[item.ans].classList.add('correct');}};ch.appendChild(b);});div.appendChild(ch);area.appendChild(div);});}
+/* 14. DIARY */
+function initDiary(){document.getElementById('dy-text').value='';document.getElementById('dy-score').textContent=0;document.getElementById('dy-win').style.display='none';}
+function checkDiary(){const t=document.getElementById('dy-text').value.trim();const w=t.split(/\s+/).filter(x=>x.length>1).length;document.getElementById('dy-score').textContent=w;
+if(w>=15){document.getElementById('dy-fb').className='feedback good';document.getElementById('dy-fb').textContent='👍';document.getElementById('dy-win').style.display='block';}else{document.getElementById('dy-fb').className='feedback bad';document.getElementById('dy-fb').textContent='اكتب مذكرة أطول';}}
+/* 15. STORY */
+const STORY=["دعي جحا إلى قصر غني لوليمة","ذهب إلى الوليمة بملابس بالية","أوقفه البواب ومنعه من الدخول","رجع إلى المنزل ولبس معطفًا جديدًا وتوجه إلى القصر","استقبله الحارس","غضب الغني بمعاملته","رد جحا: المعطف هو الضيف ولست أنا","ملأ جيبته بأنواع الطعام"];
+const STORY_ORDER=[0,1,2,3,4,5,6,7];
+let syPos=0,syOrder=[];
+function initStory(){syPos=0;syOrder=[];document.getElementById('sy-score').textContent=0;document.getElementById('sy-win').style.display='none';
+const slots=document.getElementById('sy-slots');slots.innerHTML='';for(let i=0;i<8;i++){const s=document.createElement('div');s.className='arr-slot';s.id='sys'+i;slots.appendChild(s);}
+const bank=document.getElementById('sy-bank');bank.innerHTML='';
+shuffle([...STORY.keys()]).forEach(i=>{const c=document.createElement('div');c.className='arr-chip';c.textContent=STORY[i];c.dataset.idx=i;
+c.onclick=()=>{if(c.classList.contains('used'))return;if(parseInt(c.dataset.idx)===STORY_ORDER[syPos]){c.classList.add('used');document.getElementById('sys'+syPos).textContent=STORY[i];document.getElementById('sys'+syPos).classList.add('filled');syPos++;document.getElementById('sy-score').textContent=syPos;document.getElementById('sy-fb').className='feedback good';document.getElementById('sy-fb').textContent='👍';if(syPos===8)document.getElementById('sy-win').style.display='block';}else{document.getElementById('sy-fb').className='feedback bad';document.getElementById('sy-fb').textContent='😅 ترتيب خاطئ';}};bank.appendChild(c);});}
+/* 16. REPORT */
+function initRep(){document.getElementById('rp-text').value='';document.getElementById('rp-score').textContent=0;document.getElementById('rp-win').style.display='none';}
+function checkRep(){const t=document.getElementById('rp-text').value.trim();const w=t.split(/\s+/).filter(x=>x.length>1).length;document.getElementById('rp-score').textContent=w;
+if(w>=12){document.getElementById('rp-fb').className='feedback good';document.getElementById('rp-fb').textContent='👍';document.getElementById('rp-win').style.display='block';}else{document.getElementById('rp-fb').className='feedback bad';document.getElementById('rp-fb').textContent='اكتب مقدمة أطول باستخدام النقاط';}}
+
+initFill();initStmt();initMatch();initDual();initCap();initMom();initDial();initVT();initFem();initPoster();initQQ();initFood();initCorr();initDiary();initStory();initRep();
+</script>
+</body>
+</html>
